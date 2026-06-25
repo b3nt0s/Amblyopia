@@ -3,6 +3,11 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "contributors": [
+    "Nik Vinogradov <nivinogr@ucsc.edu",
+    "Evan Connor <econnor@ucsc.edu>",
+    "Benjamin Tonthat <btonthat@ucsc.edu>"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
