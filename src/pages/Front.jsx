@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import AnimatedLogo from '../components/AnimatedLogo';
+import LazyHealthySign from '../components/LazyHealthy';
 
 function Front() {
   const navigate = useNavigate();
@@ -7,7 +9,8 @@ function Front() {
     <>
       <section id="center">
         <div>
-          <h1>Amblyopia</h1>
+          {/* <h1>Amblyopia</h1> */}
+          <AnimatedLogo/>
           <p>
             Play <code>games</code> train <code>eyes</code>
           </p>
@@ -21,7 +24,6 @@ function Front() {
           </button>
         </div>
       </section>
-      <div className="ticks"></div>
 
       <section id="next-steps">
         <div id="docs">

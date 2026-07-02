@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
+import LazyHealthySign from '../components/LazyHealthy';
 
 const GameTiles = () => {
   return (
-    <div id='center'>
-      <h1>Peek a game to play!</h1>
+    <section id='center'>
+      <div style={{ width: '15vw', height: 'auto', position: 'absolute', bottom: '10px', right: '10px', rotate: '-10deg'}}>
+        <LazyHealthySign/>
+      </div>
+      <div>
+      <h1>Pick a game to play!</h1>
       <Link to="/">
         <button
           type="button"
@@ -13,6 +18,9 @@ const GameTiles = () => {
         </button>
       </Link>
     </div>
+    
+    </section>
+    
   );
 };
 
