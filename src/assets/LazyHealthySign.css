@@ -42,7 +42,7 @@
 }
 
 .st {
-    stroke: var(--text);
+    stroke: var(--stroke-color);
     fill: none;
     stroke-miterlimit: 10;
 }

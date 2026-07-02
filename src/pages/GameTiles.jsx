@@ -3,8 +3,8 @@ import LazyHealthySign from '../components/LazyHealthy';
 
 const GameTiles = () => {
   return (
-    <section id='center'>
-      <div style={{ width: '15vw', height: 'auto', position: 'absolute', bottom: '10px', right: '10px', rotate: '-10deg'}}>
+    <section className='tiles'>
+      <div style={{ width: '150px', height: 'auto', position: 'absolute', bottom: '1vh', right: '1vw', rotate: '-10deg'}}>
         <LazyHealthySign/>
       </div>
       <div>
