@@ -263,3 +263,9 @@
     color: var(--text-h);
   }
 }
+
+
+.tile {
+  width: 25vw;
+  height: 25vh;
+}
