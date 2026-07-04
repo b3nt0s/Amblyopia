@@ -1,13 +1,14 @@
 import { useNavigate } from 'react-router-dom';
+import Bear from '../components/Bear';
 
 const NotFound = () => {
   const navigate = useNavigate();
 
   return (
-    <div id="center">
-      <h1>404</h1>
-      <p>Page Not Found!</p>
+    <div>
       <br/>
+      <br/>
+      <h1>Page Not Found!</h1>
       <button
             type="button"
             className="counter"
@@ -15,6 +16,10 @@ const NotFound = () => {
       >
             Main Page
       </button>
+      <br/>
+      <br/>
+      <br/>
+      <Bear size="30vw"/>
     </div>
   );
 };

@@ -182,3 +182,18 @@
     border-right-color: var(--border);
   }
 }
+
+.tiles {
+  position: relative;
+  height: 97vh;
+  width: 100%;
+}
+
+#botom_left_corner {
+  width: '150px'; 
+  height: 'auto';
+  position: 'absolute';
+  bottom: '1vh';
+  right: '1vw';
+  rotate: '-10deg'
+}
