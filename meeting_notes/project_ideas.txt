@@ -1,0 +1,28 @@
+Web App: learn react.js
+
+Library Aggregator
+- front end -> display book by keyword
+- search public library APIs for book -> display on front end
+- caching? (back end)
+
+
+-------------------------------------------------------------------
+
+Desktop App: if learning react.js takes too long
+
+Scheduler / To-Do List
+- random to-do list by priority
+- random rewards
+
+-------------------------------------------------------------------
+
+Embedded Systems: arduino project(s)
+
+Ideas:
+- home monitor?
+- smart roomba -> pathplanning, etc
+
+Smart Roomba
+- hardware (roomba assembly)
+- mapping -> record position to define room space
+- path planning -> find shortest Hamiltonian path/cycle to keep room clean

@@ -1,0 +1,67 @@
+Fill out agents.md (verbose)
+
+Unified style doc
+- Claude design (/design)
+
+Fix sprint tracker (more realistic)
+Next Steps
+- game selection (statistics?)
+- load/unload of games (prevent multiple simultaneous)
+
+Sprint 1
+Dynamic Difficulty
+- "meet me at my level" form filling -> login and set level
+
+Sprint 2
+- implement game (drop difficulty scaling)
+- additional resources moved later
+- prioritize game creation and progress tracking (account? etc)
+- persistance
+
+Statistics
+- accuracy, clicks, time played, clear/failure rate, etc
+- put in a table (structure?)
+- back end -> mongoDB? (collections)
+  - games collection, users collection, metrics collection
+  - double GET operation (users) then metrics
+  - no join operation (get by ID)
+- SQLite possibly easier -> Mongo is NoSQL (unstructured)
+
+Define concrete architecture
+- synchronous if possible (asynchronous if not)
+
+Sprint 3
+- implement stereoscopic inputs
+- calendar integration (lower priority? -> session storage)
+
+Sprint 4
+- share statistics (higher priority)
+- email report to parents ^^^
+- finalize UI/UX (lower priority)
+
+
+Refine architecture chart
+- see real world examples for better formatting
+- game engine task (?)
+  - capture inputs, output varies by game
+  - track game states (position etc)
+  - engine captures statistics (diffs to manage difficulty)
+  - (Finite) State Machine (function encompassing change in state)
+    - infinite simulator (ie: matplotlib draw onto 2D space, etc)
+- Read on React game engines (html dom / view state changes)
+
+Pong (implement first)
+- states: reflection angle, speed
+
+Object Hunt
+- states:
+- procedural generation of n-part shapes
+
+Priority (in order)
+- agents
+- tables in backend
+- games
+- rest of tasks
+
+Note: see tic-tac-toe game in react
+- see react dev tools plugin for chrome

@@ -1,0 +1,15 @@
+3-4 main areas
+- games
+- UI/UX
+- scoreboard
+
+Unify game engine on architecture chart
+
+emphasis: red/blue is important because dichoptic stimuli
+
+Git branch management
+- main branch is always releasable/working
+- beta branch houses all merge requests, generally works (but might have bugs)
+- each feature gets its own branch
+- feature branches are merged into beta
+- once conflicts are resolved beta is merged to main
