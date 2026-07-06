@@ -12,7 +12,7 @@ function Front() {
           {/* <h1>Amblyopia</h1> */}
           <AnimatedLogo/>
           <p>
-            Play <code>games</code> train <code>eyes</code>
+            Play <code>GAMES</code> Train <code>EYES</code>
           </p>
           <br/>
           <button
