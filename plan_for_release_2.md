@@ -8,7 +8,7 @@
 | 3 | As a child with amblyopia, I want games to meet me at my level <br> because games that are too easy or difficult are unengaging. | 3 |
 | 4 | As a parent of a child with amblyopia, <br> I want games to challenge but not overwhelm my child because easy games <br> will not effectively treat their amblyopia, and overly hard games will demotivate them. | 3 |
 | 5 | As a user with amblyopia, after playing some games, <br> I want to see additional resources about my condition because I am curious. | 1 |
-|
+
 
 #### **Sanity Check:** Being behind, we still need to develop our game and work on account, but we have a website done and some form of navigation
 
