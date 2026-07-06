@@ -109,3 +109,24 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+game-body {
+        margin: 0;
+        padding: 0:
+        box-sizing: border-box;
+	background-color: #111;
+	color: #fff;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	height: 100vh;
+}
+
+game-canvas {
+        background-color: #000;
+        border: 4px solid #fff;
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+

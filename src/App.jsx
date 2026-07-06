@@ -4,6 +4,7 @@ import './App.css'
 import Front from './pages/Front'; 
 import GameTiles from './pages/GameTiles'; 
 import NotFound from './pages/NotFound';
+import Pong from './pages/Pong';
 
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Front />} />
       <Route path="/games" element={<GameTiles />} />
+      <Route path="/pong" element={<Pong />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   )

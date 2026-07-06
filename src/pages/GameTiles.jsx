@@ -18,6 +18,14 @@ const GameTiles = () => {
         </button>
       </Link>
     </div>
+    <Link to="/pong">
+        <button
+	  type="button"
+	  className="counter"
+        >
+          Pong
+	</button>
+    </Link> 
     
     </section>
     
