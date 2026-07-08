@@ -9,6 +9,7 @@ import GameTiles from './pages/GameTiles';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import NotFound from './pages/NotFound';
+import PongGame from './pages/PongGame';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/games" element={<GameTiles />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/pong" element={<PongGame />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AuthProvider>
