@@ -22,7 +22,7 @@ function Header() {
           <button
             type="button"
             className="counter"
-            onClick={() => navigate('/login')}
+            onClick={() => navigate('/signin')}
           >
             Sign In
           </button>
@@ -42,14 +42,26 @@ function Header() {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label="Account menu"
           >
-            <div className="profile-icon">
-              {user.name.charAt(0).toUpperCase()}
-            </div>
+            <img 
+            src={user.picture}
+            alt={user.name}
+            className="profile-icon"
+            referrerPolicy="no-referrer"
+            />
           </button>
 
           {menuOpen && (
             <div className="profile-dropdown">
               <p>Hi, {user.name}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  navigate('/profile')
+                }}
+              >
+                View Profile
+              </button>
               <button
                 type="button"
                 onClick={() => {

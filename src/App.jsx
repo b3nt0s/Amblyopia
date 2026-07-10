@@ -6,10 +6,11 @@ import Header from './components/Header';
 
 import Front from './pages/Front';
 import GameTiles from './pages/GameTiles';
-import Login from './pages/Login';
+import Signin from './pages/Signin';
 import Signup from './pages/Signup';
 import NotFound from './pages/NotFound';
 import PongGame from './pages/PongGame';
+import Profile from './pages/Profile';
 
 function App() {
   return (
@@ -18,9 +19,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Front />} />
         <Route path="/games" element={<GameTiles />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/signin" element={<Signin />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/pong" element={<PongGame />} />
+        <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </AuthProvider>
