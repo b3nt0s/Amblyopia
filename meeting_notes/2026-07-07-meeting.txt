@@ -1,0 +1,29 @@
+Sprint 2 Review
+- Pong working
+- account not working (buttons, no API yet?)
+- no difficulty scaling
+
+Pong Feedback
+- extract constants (ie: width, height, colors, etc) to separate file
+- screen scaling -> derive from viewport
+- FIXME: ensure scaling doesn't cut off content or leave dead space
+- possibly move styling out into a CSS file
+- future: game end (score, time, etc), mouse controls
+- FIXME: fix collision mechanics
+- TODO: flush gameState at regular time intervals (log then a json) -> track data and prevent memory leak (via counter?)
+
+WIP Login Screen
+- TODO: resolve merge conflicts
+
+Agents.md
+- provide index mapping files to features (context for feature-based prompts)
+
+Readme is fine
+
+Implement Scrum Board and Burnup Chart
+- Use app.shortcut.com
+- track points/week and total points
+
+TODO: Sprint 3 Planning
+
+
