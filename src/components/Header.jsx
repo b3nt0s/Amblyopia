@@ -26,6 +26,7 @@ function Header() {
           >
             Sign In
           </button>
+          {/*
           <button
             type="button"
             className="counter outline"
@@ -33,6 +34,7 @@ function Header() {
           >
             Sign Up
           </button>
+          */}
         </div>
       ) : (
         <div className="profile-menu">
