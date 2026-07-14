@@ -222,6 +222,7 @@
 
 .profile-menu {
   position: relative;
+  margin-right: 3%;
 }
 
 .profile-icon-btn {
@@ -231,11 +232,6 @@
   padding: 0;
   width: 36px;
   height: 36px;
-}
-
-.profile-icon {
-  width: 4vh;
-  height: 4vh;
   border-radius: 50%;
   overflow: hidden; /* clips anything that doesn't fit */
   flex-shrink: 0; /* prevents flexbox from squishing/stretching it */
