@@ -183,12 +183,6 @@
   }
 }
 
-.tiles {
-  position: relative;
-  height: 97vh;
-  width: 100%;
-}
-
 #bottom_left_corner {
   width: '150px'; 
   height: 'auto';
@@ -202,13 +196,15 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 32px;
+  /* padding: 16px 32px; */
+  height: 7vh;
   border-bottom: 1px solid var(--border);
 }
 
 .header-logo {
+  margin-left: 3%;
   cursor: pointer;
-  height: 32px;
+  height: 70%;
   width: auto;
 }
 
@@ -216,6 +212,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-right: 3%;
 
   .counter {
     margin-bottom: 0;
@@ -234,8 +231,8 @@
 }
 
 .profile-icon {
-  width: 36px;
-  height: 36px;
+  width: 4vh;
+  height: 4vh;
   border-radius: 50%;
   background: var(--accent-bg);
   color: var(--accent);
