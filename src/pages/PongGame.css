@@ -1,0 +1,94 @@
+:root {
+    --pong-container-bg: #c1c1cc;
+    --pong-container-color: #fff;
+    --pong-b-h: rgba(211, 199, 242, 0.993);
+}
+
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --pong-b-h: rgba(73, 73, 192, 0.993);
+    }
+}
+
+.pong_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    min-height: 82dvh;
+    padding: 5vh;
+}
+
+.pong_scoreboard {
+    display: flex;
+    font-size: 4vmin;
+    font-weight: bold;
+    margin-bottom: 2vh;
+    width: 20vw;
+    justify-content: space-between;
+}
+
+.pong_playerScore {
+    color: #ff0000;
+}
+
+.pong_computerScore {
+    color: #00ffff;
+}
+
+.pong_canvasContainer {
+    position: relative;
+    border: 0.5vmin solid #333;
+    border-radius: 1vmin;
+    overflow: hidden;
+}
+
+.pong_canvas {
+    display: block;
+    width: 80vw;
+    height: 60vh;
+}
+
+.pong_overlay {
+    position: absolute;
+    inset: 0;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.pong_button {
+    padding: 2vh 4vw;
+    margin: 2vh;
+    font-size: 3vmin;
+    background-color: rgba(170, 59, 255, 0.1);
+    color: var(--accent);
+    border: 1px solid #e5e4e7;
+    border-radius: 1vmin;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.1s ease;
+}
+
+.pong_button:hover {
+
+    background-color: var(--pong-b-h);
+}
+
+.pong_pause {
+    user-select: none;
+    position: absolute;
+    right: 5vw;
+    top: 2vh;
+    font-size: xx-large;
+    color: var(--text);
+}
+.pong_pause:hover {
+  color: rgba(73, 73, 192, 0.993);
+}
