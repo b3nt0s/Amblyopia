@@ -1,0 +1,26 @@
+Sprint 3
+- pong difficulty (speed, etc)
+- export styles to css
+- add game tiles
+- profile (only GAuth)
+
+Sprint 4
+- implement remaining games using prior framework
+- database and profile
+  - make sign in/up disappear once done (hide when playing)
+- meeting Wednesday to coordinate progress
+  - Evan blocked on login features, follow up Wednesday
+  - supabase supports OAuth -> should be simple?
+  - TA recommends login as LOW PRIORITY: focus on games + metrics
+- fix scrum documents via Epics
+  - either use epics as sprints or as user stories
+  - export shortcut via mcp and make scrum docs via AI
+  - see burnups/scrum docs
+- pong improvements
+  - standardize jsons / components between games
+  - collect metrics from games
+  - scale speed by horizontal distance (ie: constant traversal time)
+  - map keyboard controls to hands
+
+- each AI output, have it quiz programmer to check understanding
+  - use 5-10 questions to ensure understanding
