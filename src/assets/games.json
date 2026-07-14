@@ -1,0 +1,18 @@
+{
+    "games": [
+        {
+            "title": "TEST",
+            "icon": "/test-screenshot.png", 
+            "desc": "It's gonna be a game here",
+            "uri": "/",
+            "glasses_required": false
+        },
+        {
+            "title": "PONG",
+            "icon": "/pong-screenshot.png", 
+            "desc": "Integractive pong game",
+            "uri": "/pong",
+            "glasses_required": true
+        }
+    ]
+}
