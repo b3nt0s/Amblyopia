@@ -1,14 +1,18 @@
+import { useEffect } from "react";
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useGoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
+import { supabase } from '../../supabaseClient';
+
 
 function Signin() {
   // old signin function
   /*const [name, setName] = useState('');*/
   const { signin } = useAuth();
   const navigate = useNavigate();
+  
 
   const handleGoogleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
@@ -19,11 +23,47 @@ function Signin() {
       });
       const profile = await res.json();
 
-      signin({
+      const userData = {
         name: profile.name,
         email: profile.email,
         picture: profile.picture,
-      });
+      };
+
+      signin(userData);
+
+      const { data, error } = await supabase
+        .from('profile')
+        .select('*')
+        .eq('email', profile.email)
+        .limit(1);
+
+      if (error) {
+        console.error('Supabase query error', error);
+      } else if (!data || data.length === 0) {
+        const { error: insertError } = await supabase
+          .from('profile')
+          .insert({
+            email: profile.email,
+            name: profile.name,
+          });
+
+        if (insertError) {
+          console.error('Supabase insert error', insertError);
+        }
+      } else {
+        const { error: updateError } = await supabase
+          .from('profile')
+          .update({
+            name: profile.name,
+            login_total: 2,
+          })
+          .eq('email', profile.email);
+
+        if (updateError) {
+          console.error('Supabase update error', updateError);
+        }
+      }
+
       navigate('/');
     },
     onError: () => console.log('Google signin failed'),
