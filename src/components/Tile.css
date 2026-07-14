@@ -1,0 +1,96 @@
+/** CARD  */
+
+.cards {
+  display: grid;
+  grid-template-rows: 100px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  width: 100%;
+  margin: 60px 0px 30px 30px;
+}
+@media only screen and (max-width: 800px) {
+  .cards {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.card {
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2px;
+  width: 100%;
+  max-width: 200px;
+  height: 250px;
+  /* background-color: var(--cards-color); */
+  text-align: center;
+  padding: 10px 5px 5px 5px;
+  border-radius: 10px;
+}
+
+.card-click-holder {
+  width: 100%;
+  height: 80%;
+}
+
+.card-icon {
+  height: 45%;
+  justify-self: flex-start;
+  border-radius: 5%;
+}
+
+.card-icon:hover {
+  transition: all 0.6s ease-out;
+  transform: scale(1.08);
+}
+
+.card p,
+h4,
+span {
+  margin: 0px;
+}
+
+.card-title:hover {
+  transform: translateY(-1px);
+  transition: all 0.3s ease-out;
+}
+
+.card div {
+  margin: 0px;
+}
+
+.card span {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  font-size: larger;
+  color: gray;
+  margin-top: 10px;
+}
+
+
+
+.card-likes {
+  user-select: none;
+  width: 23%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.card-likes:hover {
+  color: rgba(73, 73, 192, 0.993);
+}
+.card-views {
+  user-select: none;
+  width: 20%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}

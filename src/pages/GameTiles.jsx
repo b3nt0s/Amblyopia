@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom';
 import LazyHealthySign from '../components/LazyHealthy';
+import Tile from '../components/Tile';
+import games from '../assets/games.json';
+import { hash_key } from '../utils/hash';
 
 const GameTiles = () => {
   return (
@@ -8,25 +11,14 @@ const GameTiles = () => {
         <LazyHealthySign/>
       </div>
       <div>
-      <h1>Pick a game to play!</h1>
-      <Link to="/">
-        <button
-          type="button"
-          className="counter"
-        >
-          Main Page
-        </button>
-      </Link>
-    </div>
-    <Link to="/pong">
-        <button
-	  type="button"
-	  className="counter"
-        >
-          Pong
-	</button>
-    </Link> 
-    
+        <h1>Pick a game to play!</h1>
+
+        <div className="cards">
+          {games.games.map((game) => (
+            <Tile key={hash_key(game.title)} {...game} />
+          ))}
+        </div>
+      </div>
     </section>
     
   );
