@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Navigate } from 'react-router-dom';
 import './Profile.css';
+import games from '../assets/games.json'
 
 function Profile() {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState('pong');
+  const [activeTab, setActiveTab] = useState(games.games[0].title);
 
   // If user tries to brute force profile, give error page
   if (!user) {
@@ -54,24 +55,15 @@ function Profile() {
       </div>
 
       <div className="profile-tabs">
-        <button
-          className={`tab ${activeTab === 'pong' ? 'active' : ''}`}
-          onClick={() => setActiveTab('pong')}
-        >
-          Pong
-        </button>
-        <button
-          className={`tab ${activeTab === 'other' ? 'active' : ''}`}
-          onClick={() => setActiveTab('other')}
-        >
-          Coming Soon
-        </button>
-        <button
-          className={`tab ${activeTab === 'other1' ? 'active' : ''}`}
-          onClick={() => setActiveTab('other1')}
-        >
-          Coming Soon
-        </button>
+        {games.games.map((game) => (
+          <button
+            key={game.uri}
+            className={`tab ${activeTab === game.title ? 'active' : ''}`}
+            onClick={() => setActiveTab(game.title)}
+          >
+            {game.title}
+          </button>
+        ))}
       </div>
 
       <div className="profile-section">
