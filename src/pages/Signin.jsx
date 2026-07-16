@@ -29,8 +29,6 @@ function Signin() {
         picture: profile.picture,
       };
 
-      signin(userData);
-
       const { data, error } = await supabase
         .from('profile')
         .select('*')
@@ -63,6 +61,7 @@ function Signin() {
           console.error('Supabase update error', updateError);
         }
       }
+      signin(userData);
 
       navigate('/');
     },

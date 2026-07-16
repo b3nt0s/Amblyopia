@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Navigate } from 'react-router-dom';
+import { supabase } from '../../supabaseClient';
 import './Profile.css';
 
 function Profile() {
