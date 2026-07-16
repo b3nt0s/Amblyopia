@@ -1,40 +1,41 @@
-.st0, .st1 {
+.pong_st0, .pong_st1 {
     fill: #231f20;
 }
 
-.st2 {
+.pong_st2 {
     fill: #414042;
 }
 
-.st3 {
+.pong_st3 {
     fill: url(#radial-gradient);
 }
 
-.st4 {
+.pong_st4 {
     fill: url(#linear-gradient);
     stroke-width: 2px;
 }
 
-.st4, .st1, .st5 {
+.pong_st4, .pong_st1, .pong_st5 {
     stroke: #231f20;
     stroke-miterlimit: 10;
 }
 
-.st6 {
+.pong_st6 {
     fill: #edf7f3;
 }
 
-.st1, .st5 {
+.pong_st1, .pong_st5 {
     stroke-width: 3px;
 }
 
-.st7 {
+.pong_st7 {
     fill: #808285;
 }
 
-.st5 {
+.pong_st5 {
     fill: none;
 }
+
 g {
   -webkit-transform-origin: 50% 50%;
   transform-origin: 50% 50%;
@@ -43,12 +44,14 @@ g {
 }
 
 .eye-logo {
-    width: 7%;
+    width: 6%;
     height: auto;
+    left: 2vw;
+
     position: relative;
-    transform-box: fill-box;
-  transform-origin: center;
-    animation: blink 10s ease 1s infinite;
+    transform-box: view-box;
+    transform-origin: center;
+    animation: blink55 10s ease 1s infinite;
 }
 
 .eye-group {
@@ -60,7 +63,7 @@ g {
 }
 
 
-@keyframes blink {
+@keyframes blink55 {
   0% {
     transform: scale(1, 1);
   }
@@ -75,7 +78,7 @@ g {
 
 
 
-@-webkit-keyframes blink {
+/* @-webkit-keyframes blink {
    0% {
     transform: scale(1, 1);
   }
@@ -85,7 +88,7 @@ g {
   3% {
     transform: scale(1, 1);
   }
-}
+} */
 
 
 .pupil {
