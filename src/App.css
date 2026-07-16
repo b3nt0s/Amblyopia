@@ -30,7 +30,7 @@
   .base {
     width: 170px;
     position: relative;
-    z-index: 0;
+    z-index: 1;
   }
 
   .framework,
@@ -39,7 +39,7 @@
   }
 
   .framework {
-    z-index: 1;
+    z-index: 2;
     top: 34px;
     height: 28px;
     transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
@@ -47,7 +47,7 @@
   }
 
   .vite {
-    z-index: 0;
+    z-index: 1;
     top: 107px;
     height: 26px;
     width: auto;
@@ -184,12 +184,12 @@
 }
 
 #bottom_left_corner {
-  width: '150px'; 
-  height: 'auto';
-  position: 'absolute';
-  bottom: '1vh';
-  right: '1vw';
-  rotate: '-10deg'
+  width: 150px; 
+  height: auto;
+  position: absolute;
+  bottom: 1vh;
+  right: 1vw;
+  rotate: -10deg;
 }
 
 #site-header {
@@ -199,6 +199,7 @@
   /* padding: 16px 32px; */
   height: 7vh;
   border-bottom: 1px solid var(--border);
+  z-index: 1;
 }
 
 .header-logo {
@@ -221,6 +222,7 @@
 
 .profile-menu {
   position: relative;
+  margin-right: 3%;
 }
 
 .profile-icon-btn {
@@ -228,35 +230,55 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  overflow: hidden; /* clips anything that doesn't fit */
+  flex-shrink: 0; /* prevents flexbox from squishing/stretching it */
 }
 
 .profile-icon {
-  width: 4vh;
-  height: 4vh;
-  border-radius: 50%;
-  background: var(--accent-bg);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  border: 2px solid var(--accent-border);
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /*Keeps image inside circle*/
+  display: block;
 }
 
 .profile-dropdown {
   position: absolute;
+  top: calc(100% + 8px);
   right: 0;
-  top: 44px;
-  background: var(--social-bg, #fff);
+  background: var(--social-bg);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 12px;
   min-width: 140px;
   box-shadow: var(--shadow);
-  z-index: 10;
+  z-index: 100;
+  gap: 8px;
 
   p {
-    margin: 0 0 8px;
+    margin: 0 0 4px;
     color: var(--text-h);
+  }
+
+  button {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-h);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: var(--accent-bg);
+    }
+  }
+
+  button + button {
+    margin-top: 1px;
   }
 }
