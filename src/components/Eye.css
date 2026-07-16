@@ -1,38 +1,38 @@
-.pong_st0, .pong_st1 {
+.eye_st0, .eye_st1 {
     fill: #231f20;
 }
 
-.pong_st2 {
+.eye_st2 {
     fill: #414042;
 }
 
-.pong_st3 {
+.eye_st3 {
     fill: url(#radial-gradient);
 }
 
-.pong_st4 {
+.eye_st4 {
     fill: url(#linear-gradient);
     stroke-width: 2px;
 }
 
-.pong_st4, .pong_st1, .pong_st5 {
+.eye_st4, .eye_st1, .eye_st5 {
     stroke: #231f20;
     stroke-miterlimit: 10;
 }
 
-.pong_st6 {
+.eye_st6 {
     fill: #edf7f3;
 }
 
-.pong_st1, .pong_st5 {
+.eye_st1, .eye_st5 {
     stroke-width: 3px;
 }
 
-.pong_st7 {
+.eye_st7 {
     fill: #808285;
 }
 
-.pong_st5 {
+.eye_st5 {
     fill: none;
 }
 
@@ -43,27 +43,29 @@ g {
   transition: all 3s ease;
 }
 
-.eye-logo {
-    width: 6%;
-    height: auto;
-    left: 2vw;
-
+.eye-logo-box {
     position: relative;
+    height: 100%;
+    width: 6%;
+    left: 2vw;
+    user-select: none;
+    cursor: pointer;
+}
+
+.eye-logo {
+    width: 100%;
+    height: auto;
     transform-box: view-box;
     transform-origin: center;
-    animation: blink55 10s ease 1s infinite;
+    animation: eye_logo_blink 10s ease 1s infinite;
 }
 
 .eye-group {
     position: relative;
-    /* transform-box: fill-box;
-  transform-origin: center;
-  animation: blink 10s ease 1s infinite; */
-    
 }
 
 
-@keyframes blink55 {
+@keyframes eye_logo_blink {
   0% {
     transform: scale(1, 1);
   }
