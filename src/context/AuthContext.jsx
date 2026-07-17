@@ -5,12 +5,20 @@ const AuthContext = createContext()
 
 export const AuthContextProvider = ({children}) => {
     const [session, setSession] = useState(undefined)
+    const [loading, setLoading] = useState(true);
 
     // Sign up function
-    const signUpNewUser = async (email, password) => {
+    const signUpNewUser = async (email, password, firstName, lastName) => {
         const { data, error } = await supabase.auth.signUp({
-            email: email,
-            password: password,
+            email,
+            password,
+            options: {
+                data: {
+                    first_name: firstName,
+                    last_name: lastName,
+                    full_name: `${firstName} ${lastName}`,
+                },
+            },
         });
 
         if(error) {
@@ -38,26 +46,40 @@ export const AuthContextProvider = ({children}) => {
         }
     };
 
+    // Sign in with Google
+    const signInWithGoogle = async () => {
+        const { data, error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+        });
+        if (error) {
+            console.error("Google sign in error: ", error);
+        }
+    };
+
     useEffect(() => {
         supabase.auth.getSession().then(({data: { session }}) => {
             setSession(session);
+            //setLoading(false);
         });
 
-        supabase.auth.onAuthStateChange((_event, session) => {
+        const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
             setSession(session);
+            //setLoading(false);
         });
+
+        return () => listener.subscription.unsubscribe();
     },[]);
 
     //  Sign out
-    const signOut = () => {
-        const { error } = supabase.auth.signOut();
+    const signOut = async () => {
+        const { error } = await supabase.auth.signOut();
         if (error) {
             console.error("there was an error: ", error);
         }
     };
 
     return (
-        <AuthContext.Provider value={{session, signUpNewUser, signInUser, signOut}}>
+        <AuthContext.Provider value={{session, signUpNewUser, signInUser, signInWithGoogle, signOut, loading}}>
             {children}
         </AuthContext.Provider>
     );

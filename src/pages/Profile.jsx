@@ -5,11 +5,12 @@ import './Profile.css';
 import games from '../assets/games.json'
 
 function Profile() {
-  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState(games.games[0].title);
+  const { session } = UserAuth();
+  const user = session?.user;
 
   // If user tries to brute force profile, give error page
-  if (!session?.user) {
+  if (!user) {
     return <Navigate to="/NotLoggedIn" replace />;
   }
 
@@ -25,16 +26,22 @@ function Profile() {
     <section className="profile-page">
       <div className="profile-header">
         <div className="profile-avatar-wrap">
-          <img
-            src={session?.user?.picture}
-            alt={session?.user?.name}
-            className="profile-avatar"
-            referrerPolicy="no-referrer"
-          />
+          {user.user_metadata?.avatar_url ? (
+            <img
+              src={user.user_metadata.avatar_url}
+              alt={user.user_metadata.full_name}
+              className="profile-avatar"
+              referrerPolicy="no-referrer"
+            />
+          ) : (
+            <div className="profile-avatar-letter">
+              {(user.user_metadata?.first_name?.[0] || user.email[0]).toUpperCase()}
+            </div>
+          )}
         </div>
 
         <div className="profile-info">
-          <h1>{session?.user?.name}</h1>
+          <h1>{session?.user?.user_metadata.full_name}</h1>
           <p className="profile-email">{session?.user?.email}</p>
           <div className="profile-meta">
             <span className="meta-item">Joined <br></br> {stats.joined}</span>
@@ -68,7 +75,7 @@ function Profile() {
 
       <div className="profile-section">
         <h3 className="section-label">Performance Overview</h3>
-        {activeTab === 'pong' ? (
+        {activeTab === 'PONG' ? (
           <p className="placeholder-text">Pong stats go here.</p>
         ) : (
           <p className="placeholder-text">Work in Progress!</p>

@@ -1,8 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import './App.css'
-
-import { AuthContextProvider } from './context/AuthContext';
 import Header from './components/Header';
+import { AuthContextProvider } from './context/AuthContext';
 
 import Front from './pages/Front';
 import GameTiles from './pages/GameTiles';

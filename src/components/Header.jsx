@@ -6,9 +6,15 @@ import eyeIcon from '../assets/eye.svg'
 function Header() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { session, signOut } = UserAuth();
+  const { session, signOut, loading } = UserAuth();
+  const user = session?.user;
   
-  console.log(session)
+  // Just to display Full Name if not signed with Google
+  const displayName = user
+    ? user.user_metadata?.full_name ||
+      `${user.user_metadata?.first_name || ''} ${user.user_metadata?.last_name || ''}`.trim() ||
+      user.email
+    : '';
 
   return (
     <header id="site-header">
@@ -18,8 +24,7 @@ function Header() {
         className="header-logo"
         onClick={() => navigate('/')}
       />
-
-      {!session?.user ? (
+      {!user ? (
         <div className="auth-buttons">
           <button
             type="button"
@@ -28,7 +33,6 @@ function Header() {
           >
             Sign In
           </button>
-          {
           <button
             type="button"
             className="counter outline"
@@ -36,7 +40,6 @@ function Header() {
           >
             Sign Up
           </button>
-          }
         </div>
       ) : (
         <div className="profile-menu">
@@ -44,37 +47,40 @@ function Header() {
             type="button"
             className="profile-icon-btn"
             onClick={() => setMenuOpen((open) => !open)}
-            aria-label="Account menu"
           >
+            {user.user_metadata?.avatar_url ? (
             <img 
-            src={session?.user?.picture}
-            alt={session?.user?.name}
-            className="profile-icon"
-            referrerPolicy="no-referrer"
+              src={user.user_metadata.avatar_url}
+              alt={user.user_metadata.full_name}
+              className="profile-icon"
+              referrerPolicy="no-referrer"
             />
+          ) : (
+            <div className="profile-icon-letter">
+              {(user.user_metadata?.first_name?.[0] || user.email[0]).toUpperCase()}
+            </div>
+          )}
           </button>
 
           {menuOpen && (
             <div className="profile-dropdown">
-              <p>Hi, {session?.user?.name}</p>
-              <button
-                type="button"
+              <p>Hi, {displayName}</p>
+              <button 
                 onClick={() => {
                   setMenuOpen(false);
-                  navigate('/profile')
+                  navigate('/profile');
                 }}
               >
                 View Profile
               </button>
               <button
-                type="button"
-                onClick={() => {
-                  logout();
-                  setMenuOpen(false);
-                  navigate('/');
+                onClick={async () => {
+                await signOut();
+                setMenuOpen(false);
+                navigate('/');
                 }}
               >
-                Log Out
+                Log out
               </button>
             </div>
           )}
