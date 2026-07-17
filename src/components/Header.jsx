@@ -2,12 +2,17 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { UserAuth } from "../context/AuthContext"
 import eyeIcon from '../assets/eye.svg'
+import { useEffect } from 'react';
 
 function Header() {
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const { session, signOut, loading } = UserAuth();
   const user = session?.user;
+
+  useEffect(() => {
+    console.log('[Header] session changed:', session?.user?.email, 'loading:', loading);
+  }, [session, loading]);
   
   // Just to display Full Name if not signed with Google
   const displayName = user
@@ -24,7 +29,9 @@ function Header() {
         className="header-logo"
         onClick={() => navigate('/')}
       />
-      {!user ? (
+      {loading ? (
+        <div className="auth-buttons-placeholder" style={{ width: 140, height: 40 }} />
+      ) : !user ? (
         <div className="auth-buttons">
           <button
             type="button"

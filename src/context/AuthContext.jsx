@@ -5,6 +5,7 @@ const AuthContext = createContext()
 
 export const AuthContextProvider = ({children}) => {
     const [session, setSession] = useState(undefined)
+    const [profile, setProfile] = useState(null)
     const [loading, setLoading] = useState(true);
 
     // Sign up function
@@ -59,16 +60,36 @@ export const AuthContextProvider = ({children}) => {
     useEffect(() => {
         supabase.auth.getSession().then(({data: { session }}) => {
             setSession(session);
-            //setLoading(false);
+            setLoading(false);
         });
 
-        const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-            setSession(session);
-            //setLoading(false);
-        });
+        const { data: listener } = supabase.auth.onAuthStateChange(
+            async (event, session) => {
+                console.log('[onAuthStateChange] event:', event, 'user:', session?.user?.email);
+                setSession(session)
+
+                if (session?.user) {
+                    await fetchProfile(session.user.id)
+                } else {
+                    setProfile(null)
+                }
+                setLoading(false)
+            }
+        )
 
         return () => listener.subscription.unsubscribe();
     },[]);
+
+    async function fetchProfile(userId) {
+        const { data, error } = await supabase
+        .from('profile_stats')
+        .select('*')
+        .eq('id', userId)
+        .single()
+
+        if (!error) setProfile(data)
+        else console.error('fetchProfile error:', error)
+    }
 
     //  Sign out
     const signOut = async () => {
@@ -79,7 +100,7 @@ export const AuthContextProvider = ({children}) => {
     };
 
     return (
-        <AuthContext.Provider value={{session, signUpNewUser, signInUser, signInWithGoogle, signOut, loading}}>
+        <AuthContext.Provider value={{session, profile, signUpNewUser, signInUser, signInWithGoogle, signOut, loading}}>
             {children}
         </AuthContext.Provider>
     );
