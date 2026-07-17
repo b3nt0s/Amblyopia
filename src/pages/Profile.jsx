@@ -1,15 +1,14 @@
 import { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
+import { UserAuth } from '../context/AuthContext';
 import { Navigate } from 'react-router-dom';
-import { supabase } from '../../supabaseClient';
 import './Profile.css';
 
 function Profile() {
-  const { user } = useAuth();
+  const { session, signOut } = UserAuth();
   const [activeTab, setActiveTab] = useState('pong');
 
   // If user tries to brute force profile, give error page
-  if (!user) {
+  if (!session?.user) {
     return <Navigate to="/NotLoggedIn" replace />;
   }
 
@@ -26,16 +25,16 @@ function Profile() {
       <div className="profile-header">
         <div className="profile-avatar-wrap">
           <img
-            src={user.picture}
-            alt={user.name}
+            src={session?.user?.picture}
+            alt={session?.user?.name}
             className="profile-avatar"
             referrerPolicy="no-referrer"
           />
         </div>
 
         <div className="profile-info">
-          <h1>{user.name}</h1>
-          <p className="profile-email">{user.email}</p>
+          <h1>{session?.user?.name}</h1>
+          <p className="profile-email">{session?.user?.email}</p>
           <div className="profile-meta">
             <span className="meta-item">Joined <br></br> {stats.joined}</span>
             <span className="meta-item streak">{stats.streak}-day streak</span>

@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { UserAuth } from "../context/AuthContext"
 import eyeIcon from '../assets/eye.svg'
 
 function Header() {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { session, signOut } = UserAuth();
+  
+  console.log(session)
 
   return (
     <header id="site-header">
@@ -17,7 +19,7 @@ function Header() {
         onClick={() => navigate('/')}
       />
 
-      {!user ? (
+      {!session?.user ? (
         <div className="auth-buttons">
           <button
             type="button"
@@ -26,7 +28,7 @@ function Header() {
           >
             Sign In
           </button>
-          {/*
+          {
           <button
             type="button"
             className="counter outline"
@@ -34,7 +36,7 @@ function Header() {
           >
             Sign Up
           </button>
-          */}
+          }
         </div>
       ) : (
         <div className="profile-menu">
@@ -45,8 +47,8 @@ function Header() {
             aria-label="Account menu"
           >
             <img 
-            src={user.picture}
-            alt={user.name}
+            src={session?.user?.picture}
+            alt={session?.user?.name}
             className="profile-icon"
             referrerPolicy="no-referrer"
             />
@@ -54,7 +56,7 @@ function Header() {
 
           {menuOpen && (
             <div className="profile-dropdown">
-              <p>Hi, {user.name}</p>
+              <p>Hi, {session?.user?.name}</p>
               <button
                 type="button"
                 onClick={() => {
