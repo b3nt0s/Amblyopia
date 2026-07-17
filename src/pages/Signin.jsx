@@ -32,6 +32,7 @@ const Signin = () => {
     };
 
     return (
+      <section id="center">
         <div>
         <form onSubmit={handleSignIn} className = "counter">
             <h2 className="font-bold pb-2">Sign in</h2>
@@ -62,6 +63,16 @@ const Signin = () => {
             </div>
         </form>
         </div>
+
+        <h2>Sign In</h2>
+        <button
+          type="button"
+          className="google-signin-btn"
+          onClick={() => handleGoogleLogin()}
+        >
+          Sign in with Google
+        </button>
+      </section>
     );
 };
 

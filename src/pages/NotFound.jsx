@@ -19,7 +19,7 @@ const NotFound = () => {
       <br/>
       <br/>
       <br/>
-      <Bear size="30vw"/>
+      <Bear size={30}/>
     </div>
   );
 };

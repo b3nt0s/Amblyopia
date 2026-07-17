@@ -1,8 +1,11 @@
 import '../assets/Bear.css'
 
 
+/**
+ * @param {size} Number 
+ */
 const Bear = ({size}) => {
-    const bearStyle = size ? { '--bear-size': size } : {};
+    const bearStyle = size ? { '--bear-size': `${size}vw` } : {};
 
     return (
         <>

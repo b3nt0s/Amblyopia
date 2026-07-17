@@ -1,16 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
+import useTheme from "../utils/useTheme";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPause } from '@fortawesome/free-solid-svg-icons';
+import "./PongGame.css"
+
 
 const PongGame = () => {
   const canvasRef = useRef(null);
   const [score, setScore] = useState({ player: 0, computer: 0 });
   const [gameStarted, setGameStarted] = useState(false);
+  const theme = useTheme();
+//   const [play, Pause] = useState(false);
 
   // Game Dimensions & Constants
-  const WIDTH = 800;
-  const HEIGHT = 500;
-  const PADDLE_WIDTH = 10;
-  const PADDLE_HEIGHT = 100;
-  const BALL_SIZE = 10;
+  const WIDTH = window.innerWidth * 0.8;
+  const HEIGHT = window.innerHeight * 0.6; // uses real visible height
+  const PADDLE_WIDTH = WIDTH * 0.01;     // 1% of width
+  const PADDLE_HEIGHT = HEIGHT * 0.15;   // 15% of height
+  const BALL_SIZE = WIDTH * 0.015;       // 1.5% of width
   const INITIAL_BALL_SPEED = 5;
 
   // Mutable game state held in refs to avoid closure staleness in requestAnimationFrame
@@ -123,11 +130,11 @@ const PongGame = () => {
       const state = gameState.current;
 
       // Clear Canvas
-      ctx.fillStyle = "#1e1e24";
+      ctx.fillStyle = theme == "dark" ? "#16171d" : "#f4f1f1";
       ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
       // Draw Center Net Line
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
+      ctx.strokeStyle = theme == "dark" ? "rgba(255, 255, 255, 0.2)" : "#16171d";
       ctx.lineWidth = 4;
       ctx.setLineDash([10, 15]);
       ctx.beginPath();
@@ -140,7 +147,7 @@ const PongGame = () => {
       ctx.fillRect(0, state.playerY, PADDLE_WIDTH, PADDLE_HEIGHT);
 
       // Draw Computer Paddle
-      ctx.fillStyle = "#ffffff"; // White
+      ctx.fillStyle = theme == "dark" ? "#ffffff" : "#16171d"; // White
       ctx.fillRect(WIDTH - PADDLE_WIDTH, state.computerY, PADDLE_WIDTH, PADDLE_HEIGHT);
 
       // Draw Ball
@@ -163,97 +170,41 @@ const PongGame = () => {
   }, [gameStarted]);
 
   return (
-    <div style={styles.container}>
+    <div className="pong_container" >
       
-      <div style={styles.scoreboard}>
-        <span style={styles.playerScore}>{score.player}</span>
-        <span style={styles.divider}>:</span>
-        <span style={styles.computerScore}>{score.computer}</span>
+      <div className="pong_scoreboard">
+        <span className="pong_playerScore">{score.player}</span>
+        <span className="pong_divider">:</span>
+        <span className="pong_computerScore">{score.computer}</span>
+        
       </div>
 
-      <div style={styles.canvasContainer}>
-        <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} style={styles.canvas} />
+      <div className="pong_canvasContainer">
+        <p
+            className="pong_pause"
+            data-testid="pong_pause"
+            onClick={() => setGameStarted(false)}
+        >
+            <FontAwesomeIcon icon={faPause} />
+        </p>
+        <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} className="pong_canvas" />
         
         {!gameStarted && (
-          <div style={styles.overlay}>
-            <button style={styles.button} onClick={() => setGameStarted(true)}>
+          <div className="pong_overlay">
+            <button 
+                className="pong_button" 
+                data-testid="pong_pause"
+                onClick={() => setGameStarted(true)}
+            >
               Start Game
             </button>
-            <p style={styles.code}>Controls: W / S or Up / Down Arrows</p>
-	    <p style={styles.code}> Use 3D red/cyan glasses for best effect</p>
+            <p className="pong_code">Controls: W / S or Up / Down Arrows</p>
+	    <p className="pong_code"> Use 3D red/cyan glasses for best effect</p>
           </div>
         )}
       </div>
     </div>
   );
-};
-
-// Inline Styles for simplicity
-const styles = {
-  container: {
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#111115",
-    color: "#fff",
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif",
-    minHeight: "100vh",
-    padding: "20px",
-  },
-  title: {
-    fontSize: "2.5rem",
-    marginBottom: "20px",
-    letterSpacing: "2px",
-  },
-  scoreboard: {
-    display: "flex",
-    fontSize: "3rem",
-    fontWeight: "bold",
-    marginBottom: "20px",
-    width: "200px",
-    justifyContent: "space-between",
-  },
-  playerScore: { color: "#ff0000" }, //3d glasses red
-  computerScore: { color: "#00ffff" }, //3d glasses blue
-  divider: { color: "#aa3bff" },
-  canvasContainer: {
-    position: "relative",
-    border: "4px solid #333",
-    borderRadius: "8px",
-    overflow: "hidden",
-  },
-  canvas: {
-    display: "block",
-  },
-  overlay: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: "rgba(0, 0, 0, 0.75)",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  button: {
-    padding: "12px 30px",
-    fontSize: "1.5rem",
-    backgroundColor: "rgba(170, 59, 255, 0.1)",
-    color: "#aa3bff",
-    border: "#e5e4e7",
-    borderRadius: "4px",
-    cursor: "pointer",
-    fontWeight: "bold",
-    transition: "transform 0.1s ease",
-  },
-  controlsText: {
-    marginTop: "15px",
-    color: "#aaa",
-    fontSize: "0.9rem",
-  },
 };
 
 export default PongGame;
