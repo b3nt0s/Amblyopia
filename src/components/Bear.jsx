@@ -1,4 +1,4 @@
-import '../assets/Bear.css'
+import './Bear.css'
 
 
 /**

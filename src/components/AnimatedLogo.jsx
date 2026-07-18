@@ -1,4 +1,4 @@
-import '../assets/AnimatedLogo.css'
+import './AnimatedLogo.css'
 
 const AnimatedLogo = () => {
     return (

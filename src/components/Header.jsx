@@ -23,15 +23,15 @@ function Header() {
 
   return (
     <header id="site-header">
-      <img
+      {/* <img
         src={eyeIcon}
         alt="Amblyopia Home"
         className="header-logo"
         onClick={() => navigate('/')}
-      />
-      {loading ? (
-        <div className="auth-buttons-placeholder" style={{ width: 140, height: 40 }} />
-      ) : !user ? (
+      /> */}
+      <Eye/>
+
+      {!user ? (
         <div className="auth-buttons">
           <button
             type="button"
