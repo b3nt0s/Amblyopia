@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import eyeIcon from '../assets/eye.svg'
+import Eye from './Eye';
 
 function Header() {
   const navigate = useNavigate();
@@ -10,12 +11,13 @@ function Header() {
 
   return (
     <header id="site-header">
-      <img
+      {/* <img
         src={eyeIcon}
         alt="Amblyopia Home"
         className="header-logo"
         onClick={() => navigate('/')}
-      />
+      /> */}
+      <Eye/>
 
       {!user ? (
         <div className="auth-buttons">

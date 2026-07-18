@@ -1,4 +1,4 @@
-import '../assets/LazyHealthySign.css'
+import './LazyHealthy.css'
 
 const LazyHealthySign = () => {
     return (
