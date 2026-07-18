@@ -13,18 +13,18 @@ import Profile from './pages/Profile';
 
 function App() {
   return (
-    <AuthContextProvider>
+    <>
       <Header />
-      <Routes>
-        <Route path="/" element={<Front />} />
-        <Route path="/games" element={<GameTiles />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/signin" element={<Signin />} />
-        <Route path="/pong" element={<PongGame />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </AuthContextProvider>
+        <Routes>
+          <Route path="/" element={<Front />} />
+          <Route path="/games" element={<GameTiles />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/signin" element={<Signin />} />
+          <Route path="/pong" element={<PongGame />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+    </>
   )
 }
 
