@@ -3,6 +3,34 @@ import './FindPatternGame.css'
 import Shape from '../components/pattern_parts/Shape';
 import { Star } from '../components/pattern_parts/Star';
 
+const pattres = [
+    {
+        color: "blue",
+        shape : "square",
+        innerShape: "square"
+    },
+    {
+        color: "red",
+        shape : "square",
+        innerShape: "square"
+    },
+    {
+        color: "blue",
+        shape : "circle",
+        innerShape: "square"
+    },
+    {
+        color: "red",
+        shape : "circle",
+        innerShape: "square"
+    },
+    {
+        color: "blue",
+        shape : "circle",
+        innerShape: "circle"
+    }
+];
+
 const FindPatternGame = () => {
   const [targetShapeFound, setTargetShapeFound] = useState(false);
   const [verson, setVersion] = useState(0);
@@ -30,7 +58,7 @@ const FindPatternGame = () => {
             gridTemplateColumns: `repeat(auto-fill, minmax(${shapeSize}px, 1fr))`
         }}
     >
-        <p>{`Find: read square inside blue circle`}</p>
+        <p>{`Find: tmp: click on the 6th`}</p>
         {
             Array.from({ length: totalShapes }).map((_, i) => (
                 <Shape
