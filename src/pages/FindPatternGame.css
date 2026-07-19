@@ -11,3 +11,35 @@
     /* grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); */
     gap: 10px;
 }
+
+.task-holder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    grid-column: span 2;
+    /* border: 1px solid var(--text); */
+    color: var(--text-h);
+}
+.task {
+  transition: transform 0.3s ease;
+  transform-origin: center center;
+  position: relative;  
+}
+
+.task:hover {
+    background-color: white;
+    position: absolute;
+    top: 10vw;
+    left: 10vh;
+    transform: scale(6);      /* gets huge without moving anything */
+  z-index: 10;  
+}
+
+.score {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: var(--text-h);
+}

@@ -21,14 +21,93 @@
 
 .diamond-shape {
     /* border: 2px solid black; */
+    /* height: 30%;
+    width: 30%; */
     cursor: pointer;
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
     aspect-ratio: 1 / 1;
-    transform: rotate(45deg);
+    transform: rotate(45deg) scale(0.75);
 }
+
+.star-shape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    clip-path: polygon(
+      50% 0%,
+      61% 35%,
+      98% 35%,
+      68% 57%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 57%,
+      2% 35%,
+      39% 35%
+    );    
+}
+
+.heart-shape {
+    width: 90%;
+    height: 90%;
+    transform: rotate(135deg);
+    display: flex;
+    top: 5%;
+
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    background: inherit;
+    
+}
+.heart-shape::before,
+.heart-shape::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart-shape::before {
+    top: 50%;
+}
+
+.heart-shape::after {
+    right: 50%;
+}
+
+.moon-shape {
+    width: 100%;
+    height: 100%;
+    display: flex;
+
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    background: inherit;
+}
+
+.moon-shape::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: red;
+    border-radius: 50%;
+    left: 33%;
+}
+
+
+
 
 .outer-shape {
     width: 100%;
@@ -38,6 +117,7 @@
 .inner-shape {
     width: 40%;
     height: 40%;
+    z-index: 10;
 }
 
 .shape {
@@ -99,32 +179,4 @@
 }
 
 
-.star-shape {
-  width: 0;
-  height: 0;
-  position: relative;
-  display: inline-block;
-}
 
-.star-shape::before,
-.star-shape::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 0;
-  border-right: 50px solid transparent;
-  border-left: 50px solid transparent;
-}
-
-.star-shape::before {
-  border-bottom: 35px solid gold;
-  top: 0;
-}
-
-.star-shape::after {
-  border-top: 35px solid gold;
-  top: 22px;
-  transform: translateX(-50%) rotate(36deg);
-}

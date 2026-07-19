@@ -3,7 +3,7 @@ import './Shape.css'
 
 
 export const Shape = ({targetShapeFound,
-	setTargetShapeFound, target, shape, color, innerShape, index}) => {
+	setTargetShapeFound, target, shape, color, innerShape, index, setMistakesCount}) => {
   const [rightClicked, setRightClicked] = useState(false);
   const [wrongClicked, setWrongClicked] = useState(false);
 
@@ -17,6 +17,8 @@ export const Shape = ({targetShapeFound,
                 setTargetShapeFound(false);
             }, 5000);
         } else {
+            
+            setMistakesCount(prev => prev + 1);
             setWrongClicked(true);
             setTimeout(() => {
                 setWrongClicked(false);
@@ -26,27 +28,30 @@ export const Shape = ({targetShapeFound,
 
 
   return ( // TODO: add glasses required sign
-    <div 
-        className='shape'
+    <div
+        className={`shape`} 
         style={{
                 animationDelay: `${index * 0.04}s`
         }}
     >
         <div 
-            className={
-                `${shape}-shape outer-shape ${wrongClicked && "shake"}
-                ${rightClicked && "tada"}
-                `
-                
-            } 
-            style={{
-                background: `${color == "red" ? "#ff0000" : "#00ffff"}`,
-            }}
-            onClick={handleClick}>
+            className={`${wrongClicked && "shake"} ${rightClicked && "tada"}`}
+        >
             <div 
-                className={`${innerShape}-shape inner-shape`}
-                style={{background: `${color == "red" ? "#00ffff" : "#ff0000"}`}}
+                className={
+                    `${shape}-shape outer-shape 
+                    `
+                } 
+                style={{
+                    background: `${color == "red" ? "#ff0000" : "#00ffff"}`,
+                }}
+                onClick={handleClick}
             >
+                <div 
+                    className={`${innerShape}-shape inner-shape`}
+                    style={{background: `${color == "red" ? "#00ffff" : "#ff0000"}`}}
+                >
+                </div>
             </div>
         </div>
     </div>
