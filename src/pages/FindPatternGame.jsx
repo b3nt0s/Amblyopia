@@ -67,11 +67,11 @@ const FindPatternGame = () => {
         wrongSoundRef.current.currentTime = 0;
         wrongSoundRef.current.play();
         //TODO: make the game easyer
-        if (wins < looses && difficulty <= 3){
+        if (wins < looses && difficulty <= 3 && v_patterns.length > 3){
             setDifficulty(prev=>prev + 0.3)
-            newPatterns = shuffle(v_patterns.slice(0, v_patterns.length / 2));
+            newPatterns = shuffle(shapes.shapes).slice(0, v_patterns.length / 2);
         } else {
-            newPatterns = shuffle(v_patterns);
+            newPatterns = shuffle(shapes.shapes).slice(0, v_patterns.length);
         }
         setPatterns(newPatterns);
         setTarget(Math.floor(Math.random() * newPatterns.length));
