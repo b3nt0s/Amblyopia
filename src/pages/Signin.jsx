@@ -1,44 +1,66 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { useGoogleLogin } from '@react-oauth/google';
-import { jwtDecode } from 'jwt-decode';
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { UserAuth } from "../context/AuthContext";
+import "./Signin.css";
 
-function Signin() {
-  const { signin } = useAuth();
-  const navigate = useNavigate();
+const Signin = () => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [error, setError] = useState(null);
 
-  const handleGoogleLogin = useGoogleLogin({
-    onSuccess: async (tokenResponse) => {
-      // tokenResponse only gives an access_token, not name/email directly —
-      // we need to fetch the user's profile info using that token
-      const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
-      });
-      const profile = await res.json();
+    const { signInUser, signInWithGoogle } = UserAuth();
+    const navigate = useNavigate();
 
-      signin({
-        name: profile.name,
-        email: profile.email,
-        picture: profile.picture,
-      });
-      navigate('/');
-    },
-    onError: () => console.log('Google signin failed'),
-  });
+    const handleSignIn = async (e) => {
+      e.preventDefault();
+      const { success, error } = await signInUser(email, password);
 
-  return (
-    <section id="center">
-      <h2>Sign In</h2>
-      <button
-        type="button"
-        className="google-signin-btn"
-        onClick={() => handleGoogleLogin()}
-      >
-        Sign in with Google
-      </button>
-    </section>
-  );
-}
+      if (!success) {
+        setError(error);
+        setTimeout(() => setError(""), 5000);
+      } else {
+        setError("");
+        navigate("/");
+      }
+    };
+
+    return (
+        <section id="center">
+            <div className="auth-card">
+                <h2>Sign in</h2>
+                <p>
+                    Don't have an account yet? <Link to="/signup">Sign up</Link>
+                </p>
+
+                <form onSubmit={handleSignIn} className="auth-form">
+                    <input
+                        onChange={(e) => setEmail(e.target.value)}
+                        className="auth-input"
+                        type="email"
+                        placeholder="Email"
+                    />
+                    <input
+                        onChange={(e) => setPassword(e.target.value)}
+                        className="auth-input"
+                        type="password"
+                        placeholder="Password"
+                    />
+                    <button className="counter" type="submit">Sign In</button>
+                    {error && <p className="auth-error">{error}</p>}
+                </form>
+
+                <div className="auth-divider">or</div>
+
+                <button
+                    type="button"
+                    className="google-signin-btn"
+                    onClick={signInWithGoogle}
+                >
+                    Sign in with Google
+                </button>
+            </div>
+        </section>
+    );
+};
 
 export default Signin;

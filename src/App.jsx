@@ -1,13 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
 import './App.css'
-
-import { AuthProvider } from './context/AuthContext';
 import Header from './components/Header';
+import { AuthContextProvider } from './context/AuthContext';
 
 import Front from './pages/Front';
 import GameTiles from './pages/GameTiles';
-import Signin from './pages/Signin';
 import Signup from './pages/Signup';
+import Signin from './pages/Signin';
 import NotFound from './pages/NotFound';
 import PongGame from './pages/PongGame';
 import Profile from './pages/Profile';
@@ -15,7 +14,7 @@ import FindPatternGame from './pages/FindPatternGame';
 
 function App() {
   return (
-    <AuthProvider>
+    <>
       <Header />
       <Routes>
         <Route path="/" element={<Front />} />

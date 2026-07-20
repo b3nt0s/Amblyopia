@@ -9,6 +9,8 @@ const PongGame = () => {
   const canvasRef = useRef(null);
   const [score, setScore] = useState({ player: 0, computer: 0 });
   const [gameStarted, setGameStarted] = useState(false);
+  const [gameOver, setGameOver] = useState(false);
+  const [winner, setWinner] = useState("");
   const theme = useTheme();
 //   const [play, Pause] = useState(false);
 
@@ -31,6 +33,24 @@ const PongGame = () => {
     keysPressed: {},
   });
 
+  const resetBall = (direction = 1) => {
+    gameState.current.ballX = WIDTH / 2;
+    gameState.current.ballY = HEIGHT / 2;
+    gameState.current.ballSpeedX = direction * INITIAL_BALL_SPEED;
+    gameState.current.ballSpeedY = (Math.random() > 0.5 ? 1 : -1) * INITIAL_BALL_SPEED;
+  };
+
+  const startGame = () => {
+    setScore({ player: 0, computer: 0 });
+    setGameOver(false);
+    setWinner("");
+    gameState.current.playerY = HEIGHT / 2 - PADDLE_HEIGHT / 2;
+    gameState.current.computerY = HEIGHT / 2 - PADDLE_HEIGHT / 2;
+    gameState.current.keysPressed = {};
+    resetBall(1);
+    setGameStarted(true);
+  };
+
   // Track player inputs
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -51,21 +71,14 @@ const PongGame = () => {
 
   // Main Game Loop
   useEffect(() => {
-    if (!gameStarted) return;
+    if (!gameStarted || gameOver) return;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     let animationFrameId;
 
-    const resetBall = (direction) => {
-      gameState.current.ballX = WIDTH / 2;
-      gameState.current.ballY = HEIGHT / 2;
-      // Reverse direction and reset to initial speed
-      gameState.current.ballSpeedX = direction * INITIAL_BALL_SPEED;
-      gameState.current.ballSpeedY = (Math.random() > 0.5 ? 1 : -1) * INITIAL_BALL_SPEED;
-    };
-
     const update = () => {
+      if (!gameStarted || gameOver) return;
       const state = gameState.current;
 
       // 1. Player Paddle Movement (W/S or ArrowUp/ArrowDown)
@@ -105,8 +118,15 @@ const PongGame = () => {
           // Increase speed slightly with each hit to scale difficulty
           state.ballSpeedX *= 1.05;
         } else if (state.ballX < 0) {
-          // Computer Scores
-          setScore((prev) => ({ ...prev, computer: prev.computer + 1 }));
+          setScore((prev) => {
+            const nextScore = { ...prev, computer: prev.computer + 1 };
+            if (nextScore.computer >= 5) {
+              setGameStarted(false);
+              setGameOver(true);
+              setWinner("AI");
+            }
+            return nextScore;
+          });
           resetBall(1);
         }
       }
@@ -158,6 +178,7 @@ const PongGame = () => {
     };
 
     const loop = () => {
+      if (!gameStarted || gameOver) return;
       update();
       draw();
       animationFrameId = requestAnimationFrame(loop);
@@ -167,7 +188,7 @@ const PongGame = () => {
     animationFrameId = requestAnimationFrame(loop);
 
     return () => cancelAnimationFrame(animationFrameId);
-  }, [gameStarted]);
+  }, [gameStarted, gameOver]);
 
   return (
     <div className="pong_container" >
@@ -189,17 +210,23 @@ const PongGame = () => {
         </p>
         <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} className="pong_canvas" />
         
-        {!gameStarted && (
+        {(!gameStarted || gameOver) && (
           <div className="pong_overlay">
             <button 
                 className="pong_button" 
                 data-testid="pong_pause"
-                onClick={() => setGameStarted(true)}
+                onClick={startGame}
             >
-              Start Game
+              {gameOver ? "Play Again" : "Start Game"}
             </button>
-            <p className="pong_code">Controls: W / S or Up / Down Arrows</p>
-	    <p className="pong_code"> Use 3D red/cyan glasses for best effect</p>
+            {gameOver ? (
+              <p className="pong_code">Game over! The AI reached 5 points.</p>
+            ) : (
+              <>
+                <p className="pong_code">Controls: W / S or Up / Down Arrows</p>
+                <p className="pong_code">Use 3D red/cyan glasses for best effect</p>
+              </>
+            )}
           </div>
         )}
       </div>

@@ -1,0 +1,45 @@
+.auth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--social-bg);
+  max-width: 360px;
+  width: 100%;
+
+  h2 {
+    margin: 0;
+    color: var(--text-h);
+  }
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-input {
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font-size: 16px;
+}
+
+.auth-error {
+  color: #d33;
+  font-size: 14px;
+  margin: 0;
+}
+
+.auth-divider {
+  text-align: center;
+  margin: 8px 0;
+  color: var(--text-h);
+  opacity: 0.5;
+  font-size: 13px;
+}
