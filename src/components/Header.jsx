@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { UserAuth } from "../context/AuthContext"
 import eyeIcon from '../assets/eye.svg'
 import { useEffect } from 'react';
-import { eye } from './eye';
+import Eye from './Eye'
 
 function Header() {
   const navigate = useNavigate();
