@@ -8,11 +8,11 @@
             "glasses_required": true
         },
         {
-            "title": "TEST",
-            "icon": "/test-screenshot.png", 
-            "desc": "It's gonna be a game here",
-            "uri": "/",
-            "glasses_required": false
+            "title": "FIND SHAPE",
+            "icon": "/shape-screenshot.png", 
+            "desc": "Find right shape combinations",
+            "uri": "/findshape",
+            "glasses_required": true
         }
     ]
 }

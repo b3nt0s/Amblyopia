@@ -10,6 +10,7 @@ import Signin from './pages/Signin';
 import NotFound from './pages/NotFound';
 import PongGame from './pages/PongGame';
 import Profile from './pages/Profile';
+import FindPatternGame from './pages/FindPatternGame';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/signin" element={<Signin />} />
           <Route path="/pong" element={<PongGame />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path='/findshape' element={<FindPatternGame />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
     </>
