@@ -1,21 +1,90 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Tile.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faThumbsUp, faEye } from '@fortawesome/free-solid-svg-icons';
+import { faPlay, faMedal, faM } from '@fortawesome/free-solid-svg-icons';
+import { supabase } from './SupabaseClient';
+import { UserAuth } from '../context/AuthContext';
+
 
 
 export const Tile = (props) => {
   const navigate = useNavigate();
-  const [likes, addLike] = useState(0);
-  const [views, setViews] = useState(0);
+  const [plays, setPlays] = useState(0);
+  const [highScore, setViews] = useState(0); 
   const { title, icon, desc, uri, glasses_required } = props;
+  
+  // Profile variables
+  const { session } = UserAuth();
+  const user = session?.user;
+  const [userInfo, setUserInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
 
         
   const onClick = (e) => {
-    setViews(views + 1);
     navigate(uri);
   };
+  useEffect(() => {
+    if(loading) {
+      loadUserInfo();
+    }
+  })
+
+  async function loadUserInfo() {
+    if(user) {
+      const { data, error: selectError } = await supabase
+      .from('profile_stats')
+      .select('*')
+      .eq('id', user.id)
+      .maybeSingle();
+      if (selectError) {
+        selectError(selectError.message);
+      }
+      else {
+        setUserInfo(data);
+      }
+    }
+    setLoading(false);
+    return;
+  }
+
+  function GetPlayCount({ gameTitle, UserInfo}) {
+    if (gameTitle == "PONG") {
+      return (
+        <p hidden = {loading || !user} className="card-plays">
+        <FontAwesomeIcon icon={faPlay} />
+        {UserInfo?.pong_pc}
+        </p>
+      )
+    }
+    if (gameTitle == "TEST") {
+      return (
+        <p hidden = {loading || !user} className="card-plays">
+        <FontAwesomeIcon icon={faPlay} />
+        10
+        </p>
+      )
+    }
+  }
+
+  function GetHS({ gameTitle, UserInfo}) {
+    if (gameTitle == "PONG") {
+      return (
+        <p hidden = {loading || !user} className="card-hs">
+        <FontAwesomeIcon icon={faMedal} />
+        {UserInfo?.pong_hs}
+        </p>
+      )
+    }
+    if (gameTitle == "TEST") {
+      return (
+        <p hidden = {loading || !user} className="card-plays">
+        <FontAwesomeIcon icon={faMedal} />
+        10
+        </p>
+      )
+    }
+  }
 
   return ( // TODO: add glasses required sign
     <div className="card" data-testid="card" >
@@ -27,18 +96,15 @@ export const Tile = (props) => {
             </p>
         </div>
       <span>
-        <p
-          className="card-likes"
-          data-testid="card-likes"
-          onClick={() => addLike(likes + 1)}
-        >
-          <FontAwesomeIcon icon={faThumbsUp} />
-          {likes}
-        </p>
-        <p className="card-views">
-          <FontAwesomeIcon icon={faEye} />
-          {views}
-        </p>
+        <GetPlayCount
+          gameTitle = {title}
+          UserInfo = {userInfo}
+        />
+        
+        <GetHS
+          gameTitle={title}
+          UserInfo={userInfo}
+        />
       </span>
     </div>
   );

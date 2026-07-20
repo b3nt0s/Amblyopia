@@ -2,7 +2,10 @@ import React, { useEffect, useRef, useState } from "react";
 import useTheme from "../utils/useTheme";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPause } from '@fortawesome/free-solid-svg-icons';
+import { supabase } from "../components/SupabaseClient";
+import { UserAuth } from "../context/AuthContext";
 import "./PongGame.css"
+
 
 
 const PongGame = () => {
@@ -12,7 +15,91 @@ const PongGame = () => {
   const [gameOver, setGameOver] = useState(false);
   const [winner, setWinner] = useState("");
   const theme = useTheme();
-//   const [play, Pause] = useState(false);
+  
+  // Profile variables
+  const { session } = UserAuth();
+  const user = session?.user;
+  const [userInfo, setUserInfo] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [updating, setUpdating] = useState(true);
+  const [error, setError] = useState(null);
+  const [prevHS, setPrevHS] = useState(0);
+
+  async function loadUserStats() {
+    if(user) {
+        const { data, error: selectError } = await supabase
+        .from('profile_stats')
+        .select('*')
+        .eq('id', user.id)
+        .maybeSingle();
+        if (selectError) {
+          setError(selectError.message);
+        }
+        else {
+          setUserInfo(data);
+          setPrevHS(data.pong_hs);
+        }
+    } 
+    setLoading(false);
+    return;
+  };
+
+  async function updateUserStats(userScore) {
+    if(user) {
+      const nextCount = (Number(userInfo.pong_pc) || 0) + 1;
+      const nextHS = userScore > (Number(userInfo.pong_hs) || 0) ? userScore : (Number(userInfo.pong_hs) || 0);
+      const nextAVG = Math.round((Number(userInfo.pong_avg)*Number(userInfo.pong_pc) + userScore)/nextCount);
+      const { data , error: updateError } = await supabase
+        .from('profile_stats')
+        .update({
+          pong_pc: nextCount,
+          pong_hs: nextHS,
+          pong_avg: nextAVG,
+        })
+        .eq('id', user.id)
+        .select('*')
+        .single();
+      if (updateError) {
+        setError(updateError.message);
+      }
+      else {
+        setUserInfo(data);
+      }
+    }
+    setUpdating(false);
+    return;
+  };
+
+  function GetEndResponse({ score, oldHS, avg, loggedIn}) {
+    if (!loggedIn) {
+      return (
+        <p className = "pong_endtext"> 
+        You got a score of {score}! Login to save your stats.
+        </p>
+      )
+    }
+    else if ( score > oldHS ) {
+      return (
+        <p className = "pong_endtext">
+          You got a new high score of {score}! 
+        </p>
+      )
+    }
+    else if ( score > avg ) {
+      return (
+        <p className = "pong_endtext">
+          You beat your average with a score of {score}!
+        </p>
+      )
+    }
+    else {
+      return (
+        <p className="pong_endtext">
+          You got a score of {score}. Keep going!
+        </p>
+      )
+    }
+  }
 
   // Game Dimensions & Constants
   const WIDTH = window.innerWidth * 0.8;
@@ -49,6 +136,7 @@ const PongGame = () => {
     gameState.current.keysPressed = {};
     resetBall(1);
     setGameStarted(true);
+    setUpdating(true);
   };
 
   // Track player inputs
@@ -71,7 +159,10 @@ const PongGame = () => {
 
   // Main Game Loop
   useEffect(() => {
-    if (!gameStarted || gameOver) return;
+    if (loading) {
+      loadUserStats();
+    }
+    if (!gameStarted || gameOver || loading) return;
 
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
@@ -120,10 +211,12 @@ const PongGame = () => {
         } else if (state.ballX < 0) {
           setScore((prev) => {
             const nextScore = { ...prev, computer: prev.computer + 1 };
-            if (nextScore.computer >= 5) {
+            if (nextScore.computer >= 1) {
+              updateUserStats(nextScore.player);
               setGameStarted(false);
               setGameOver(true);
               setWinner("AI");
+              
             }
             return nextScore;
           });
@@ -220,10 +313,16 @@ const PongGame = () => {
               {gameOver ? "Play Again" : "Start Game"}
             </button>
             {gameOver ? (
-              <p className="pong_code">Game over! The AI reached 5 points.</p>
+              <GetEndResponse
+              score = {score.player}
+              oldHS = {prevHS}
+              avg = {userInfo?.pong_avg}
+              loggedIn = {user}
+              />
             ) : (
               <>
-                <p className="pong_code">Controls: W / S or Up / Down Arrows</p>
+                <p className="pong_startText">Controls: W / S or Up / Down Arrows</p>
+                <p className="pong_code">Play for a high score! The game ends when the opponent reaches 5 points</p>
                 <p className="pong_code">Use 3D red/cyan glasses for best effect</p>
               </>
             )}

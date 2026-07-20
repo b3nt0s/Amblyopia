@@ -120,13 +120,6 @@ function Profile() {
     };
   }, [user?.id]);
 
-  // Demo stats — replace with real data once tracked
-  const stats = {
-    sessions: 67,
-    level: 21,
-    joined: 'March 2024',
-    streak: 14,
-  };
 
   if (loading) {
     return <div>Loading profile...</div>;
@@ -167,7 +160,7 @@ function Profile() {
             <span disabled={loading} className="stat-number">{userInfo?.login_count ?? 0}</span>
             <span className="stat-label">Sessions</span>
           </div>
-          <div className="stat-box accent">
+          <div className="stat-box">
             <span disabled={loading} className="stat-number">{userInfo?.login_streak ?? 0}</span>
             <span className="stat-label">Day Streak</span>
           </div>
@@ -187,9 +180,21 @@ function Profile() {
       </div>
 
       <div className="profile-section">
-        <h3 className="section-label">Performance Overview</h3>
         {activeTab === 'PONG' ? (
-          <p className="placeholder-text">Pong stats go here.</p>
+          <div className="profile-stat-boxes">
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.pong_pc ?? 0}</span>
+            <span className="stat-label">Plays</span>
+          </div>
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.pong_avg ?? 0}</span>
+            <span className="stat-label">Average Score</span>
+          </div>
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.pong_hs ?? 0}</span>
+            <span className="stat-label">High Score</span>
+          </div>  
+        </div>
         ) : (
           <p className="placeholder-text">Work in Progress!</p>
         )}

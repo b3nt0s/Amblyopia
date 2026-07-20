@@ -3,7 +3,7 @@
         {
             "title": "PONG",
             "icon": "/pong-screenshot.png", 
-            "desc": "Integractive pong game",
+            "desc": "Score as many points as you can before the opponent scores 5!",
             "uri": "/pong",
             "glasses_required": true
         },
