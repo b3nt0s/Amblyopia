@@ -46,15 +46,20 @@ g {
 .eye-logo-box {
     position: relative;
     height: 100%;
-    width: 6%;
-    left: 2vw;
+    width: auto;
+    left: 3vw;
     user-select: none;
     cursor: pointer;
+    justify-self: center;
+    align-self: center;
+    display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
 }
 
 .eye-logo {
-    width: 100%;
-    height: auto;
+    width: auto;
+    height: 80%;
     transform-box: view-box;
     transform-origin: center;
     animation: eye_logo_blink 10s ease 1s infinite;
