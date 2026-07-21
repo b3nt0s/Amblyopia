@@ -43,7 +43,8 @@
 }
 
 .card-icon {
-  height: 45%;
+  height: auto;
+  width: 80%;
   justify-self: flex-start;
   border-radius: 5%;
 }
