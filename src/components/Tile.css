@@ -2,10 +2,12 @@
 
 .cards {
   display: grid;
-  grid-template-rows: 100px;
+  /* grid-template-rows: 100px; */
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  width: 100%;
-  margin: 60px 0px 30px 30px;
+  /* width: 100%; */
+  /* margin: 4vw 4vw 4vw 2vw; */
+  margin: 4vw;
+
 }
 @media only screen and (max-width: 800px) {
   .cards {
@@ -26,7 +28,7 @@
   justify-content: space-between;
   align-items: center;
   margin: 2px;
-  width: 100%;
+  width: 80%;
   max-width: 200px;
   height: 250px;
   /* background-color: var(--cards-color); */
@@ -41,7 +43,8 @@
 }
 
 .card-icon {
-  height: 45%;
+  height: auto;
+  width: 80%;
   justify-self: flex-start;
   border-radius: 5%;
 }

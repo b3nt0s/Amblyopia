@@ -131,3 +131,22 @@ g {
     transform: translate(-5%, 0%);
   }
 }
+
+.home-sign {
+  position: absolute;
+  left: 105%;
+  top: 60%;
+  height: 50%;
+  width: auto;
+  display: none;
+  transform: rotate(30deg);
+}
+/* 
+.home-sign:hover {
+  display: block;
+  z-index: 10;
+} */
+
+.show-sign {
+  display: block;
+}
