@@ -180,6 +180,9 @@ const FindPatternGame = () => {
             <p className='score'>{`Won: ${wins}`}</p>
             <p className='score'>{`Lost: ${looses}`}</p>
             <p className='score'>{`Streak: ${streak}`}</p>
+            {user && !loading ? (
+            <p className='score'>{`Top Streak: ${userInfo?.shape_hs}`}</p> 
+            ) : null}
         {
             // shuffle(Array.from({ length: patterns.length })).map((j, i) => (
             v_patterns.map((pat, i) => (
