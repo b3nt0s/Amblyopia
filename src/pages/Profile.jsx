@@ -196,7 +196,20 @@ function Profile() {
           </div>  
         </div>
         ) : (
-          <p className="placeholder-text">Work in Progress!</p>
+          <div className="profile-stat-boxes">
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.shape_pc ?? 0}</span>
+            <span className="stat-label">Plays</span>
+          </div>
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.shape_wc ?? 0}</span>
+            <span className="stat-label">Wins</span>
+          </div>
+          <div className="stat-box accent">
+            <span disabled={loading} className="stat-number">{userInfo?.shape_hs ?? 0}</span>
+            <span className="stat-label">Top Streak</span>
+          </div>  
+        </div>
         )}
       </div>
     </section>

@@ -57,11 +57,11 @@ export const Tile = (props) => {
         </p>
       )
     }
-    if (gameTitle == "TEST") {
+    if (gameTitle == "FIND SHAPE") {
       return (
         <p hidden = {loading || !user} className="card-plays">
         <FontAwesomeIcon icon={faPlay} />
-        10
+        {UserInfo?.shape_pc}
         </p>
       )
     }
@@ -76,11 +76,11 @@ export const Tile = (props) => {
         </p>
       )
     }
-    if (gameTitle == "TEST") {
+    if (gameTitle == "FIND SHAPE") {
       return (
         <p hidden = {loading || !user} className="card-plays">
         <FontAwesomeIcon icon={faMedal} />
-        10
+        {UserInfo?.shape_hs}
         </p>
       )
     }
