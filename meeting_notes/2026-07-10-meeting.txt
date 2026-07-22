@@ -1,0 +1,20 @@
+Refine Scrum documents
+- fill in shortcut (?) -> everything in backlog?
+- invite TA to shortcut
+- make epics (sprint 1, 2, etc) -> put sprint features in epic as tasks/stories
+  - map existing stories to epics
+
+
+Priority: sprint 4 plan
+- modularizing elements for work (allow different people to work)
+- do another game if blocked
+
+
+Feedback (for TA)
+- biweekly meetings are useful
+- in-person group meeting before/after would help
+
+Docker (future projects)
+- containerize environment for consistency
+
+Schema for table data storage (before next meeting)
