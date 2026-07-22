@@ -51,16 +51,16 @@ const FindPatternGame = () => {
   
     async function updateUserStats(streak, won) {
       if(user) {
-        const nextPC = (Number(userInfo.shape_pc) || 0) + 1;
-        const nextHS = streak > (Number(userInfo.shape_hs) || 0) ? streak : (Number(userInfo.shape_hs) || 0);
-        const nextWC = won ? (Number(userInfo.shape_wc)) + 1 : Number(userInfo.shape_wc);
-       
+        const nextPC = (Number(userInfo.find_shape_pc) || 0) + 1;
+        const nextHS = streak > (Number(userInfo.find_shape_hs) || 0) ? streak : (Number(userInfo.find_shape_hs) || 0);
+        const nextAVG = won ? (Math.round((Number(userInfo.find_shape_avg)*Number(userInfo.find_shape_pc) + 1)/nextPC))
+                            : (Math.round((Number(userInfo.pong_avg)*Number(userInfo.pong_pc))/nextCount));
         const { data , error: updateError } = await supabase
           .from('profile_stats')
           .update({
-            shape_pc: nextPC,
-            shape_hs: nextHS,
-            shape_wc: nextWC,
+            find_shape_pc: nextPC,
+            find_shape_hs: nextHS,
+            find_shape_avg: nextAVG,
           })
           .eq('id', user.id)
           .select('*')
@@ -102,7 +102,7 @@ const FindPatternGame = () => {
         const nextStreak = streak + 1;
         setStreak(nextStreak);
         updateUserStats(nextStreak, true);
-        setTimeout(() => {
+        setTimeout(() => {  
             setVersion(prev => prev + 1);
             //Make the game harder
             if (wins > looses && difficulty > 0.7) {
@@ -181,7 +181,7 @@ const FindPatternGame = () => {
             <p className='score'>{`Lost: ${looses}`}</p>
             <p className='score'>{`Streak: ${streak}`}</p>
             {user && !loading ? (
-            <p className='score'>{`Top Streak: ${userInfo?.shape_hs}`}</p> 
+            <p className='score'>{`Top Streak: ${userInfo?.find_shape_hs}`}</p> 
             ) : null}
         {
             // shuffle(Array.from({ length: patterns.length })).map((j, i) => (
