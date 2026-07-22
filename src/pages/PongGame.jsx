@@ -211,7 +211,7 @@ const PongGame = () => {
         } else if (state.ballX < 0) {
           setScore((prev) => {
             const nextScore = { ...prev, computer: prev.computer + 1 };
-            if (nextScore.computer >= 1) {
+            if (nextScore.computer >= 5) {
               updateUserStats(nextScore.player);
               setGameStarted(false);
               setGameOver(true);

@@ -49,44 +49,26 @@ export const Tile = (props) => {
   }
 
   function GetPlayCount({ gameTitle, UserInfo}) {
-    if (gameTitle == "PONG") {
+    const pc_param = `${gameTitle.toLowerCase().replace(/ /g,"_")}_pc`;
       return (
         <p hidden = {loading || !user} className="card-plays">
         <FontAwesomeIcon icon={faPlay} />
-        {UserInfo?.pong_pc}
+        {UserInfo?.[pc_param]}
         </p>
       )
-    }
-    if (gameTitle == "TEST") {
-      return (
-        <p hidden = {loading || !user} className="card-plays">
-        <FontAwesomeIcon icon={faPlay} />
-        10
-        </p>
-      )
-    }
   }
 
   function GetHS({ gameTitle, UserInfo}) {
-    if (gameTitle == "PONG") {
+    const hs_param = `${gameTitle.toLowerCase().replace(/ /g,"_")}_hs`;
       return (
         <p hidden = {loading || !user} className="card-hs">
         <FontAwesomeIcon icon={faMedal} />
-        {UserInfo?.pong_hs}
+        {UserInfo?.[hs_param]}
         </p>
       )
-    }
-    if (gameTitle == "TEST") {
-      return (
-        <p hidden = {loading || !user} className="card-plays">
-        <FontAwesomeIcon icon={faMedal} />
-        10
-        </p>
-      )
-    }
   }
 
-  return ( // TODO: add glasses required sign
+  return ( 
     <div className="card" data-testid="card" >
         <div className='card-click-holder' onClick={(e) => onClick(e)}>
             <img className="card-icon" src={icon} alt={`${title}-image`} />

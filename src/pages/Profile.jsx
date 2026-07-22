@@ -5,6 +5,28 @@ import { supabase } from '../components/SupabaseClient';
 import './Profile.css';
 import games from '../assets/games.json'
 
+function GetGameStats({ gameTitle, UserInfo}) {
+  const pc_param = `${gameTitle.toLowerCase().replace(/ /g,"_")}_pc`;
+  const avg_param = `${gameTitle.toLowerCase().replace(/ /g,"_")}_avg`;
+  const hs_param = `${gameTitle.toLowerCase().replace(/ /g,"_")}_hs`;
+  return (
+    <div className="profile-stat-boxes">
+          <div className="stat-box accent">
+            <span className="stat-number">{UserInfo?.[pc_param]}</span>
+            <span className="stat-label">Plays</span>
+          </div>
+          <div className="stat-box accent">
+            <span className="stat-number">{UserInfo?.[avg_param]}</span>
+            <span className="stat-label">Average Score</span>
+          </div>
+          <div className="stat-box accent">
+            <span className="stat-number">{UserInfo?.[hs_param]}</span>
+            <span className="stat-label">High Score</span>
+          </div>  
+        </div>
+  )
+}
+
 function Profile() {
   const [activeTab, setActiveTab] = useState(games.games[0].title);
   const { session } = UserAuth();
@@ -180,24 +202,10 @@ function Profile() {
       </div>
 
       <div className="profile-section">
-        {activeTab === 'PONG' ? (
-          <div className="profile-stat-boxes">
-          <div className="stat-box accent">
-            <span disabled={loading} className="stat-number">{userInfo?.pong_pc ?? 0}</span>
-            <span className="stat-label">Plays</span>
-          </div>
-          <div className="stat-box accent">
-            <span disabled={loading} className="stat-number">{userInfo?.pong_avg ?? 0}</span>
-            <span className="stat-label">Average Score</span>
-          </div>
-          <div className="stat-box accent">
-            <span disabled={loading} className="stat-number">{userInfo?.pong_hs ?? 0}</span>
-            <span className="stat-label">High Score</span>
-          </div>  
-        </div>
-        ) : (
-          <p className="placeholder-text">Work in Progress!</p>
-        )}
+        <GetGameStats
+          gameTitle = {activeTab}
+          UserInfo = {userInfo}
+        />
       </div>
     </section>
   );

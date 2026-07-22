@@ -4,6 +4,8 @@ import Shape from '../components/pattern_parts/Shape';
 import { Star } from '../components/pattern_parts/Star';
 import { shuffle } from '../utils/shuffle';
 import shapes from '../assets/shapes.json';
+import { supabase } from '../components/SupabaseClient';
+import { UserAuth } from '../context/AuthContext';
 
 
 const correctSound = new Audio("/public/freesound_community-tada-fanfare-a-6313.mp3");
@@ -18,7 +20,61 @@ const FindPatternGame = () => {
 
   const [looses, setLooses] = useState(0);
   const [wins, setWins] = useState(0);
+  const [streak, setStreak] = useState(0);
   const [difficulty, setDifficulty] = useState(1);
+
+  // Profile variables
+  const { session } = UserAuth();
+    const user = session?.user;
+    const [userInfo, setUserInfo] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [updating, setUpdating] = useState(false);
+    const [error, setError] = useState(null);
+  
+    async function loadUserStats() {
+      if(user) {
+          const { data, error: selectError } = await supabase
+          .from('profile_stats')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle();
+          if (selectError) {
+            setError(selectError.message);
+          }
+          else {
+            setUserInfo(data);
+          }
+      } 
+      setLoading(false);
+      return;
+    };
+  
+    async function updateUserStats(streak, won) {
+      if(user) {
+        const nextPC = (Number(userInfo.find_shape_pc) || 0) + 1;
+        const nextHS = streak > (Number(userInfo.find_shape_hs) || 0) ? streak : (Number(userInfo.find_shape_hs) || 0);
+        const nextAVG = won ? (Math.round((Number(userInfo.find_shape_avg)*Number(userInfo.find_shape_pc) + 1)/nextPC))
+                            : (Math.round((Number(userInfo.pong_avg)*Number(userInfo.pong_pc))/nextCount));
+        const { data , error: updateError } = await supabase
+          .from('profile_stats')
+          .update({
+            find_shape_pc: nextPC,
+            find_shape_hs: nextHS,
+            find_shape_avg: nextAVG,
+          })
+          .eq('id', user.id)
+          .select('*')
+          .single();
+        if (updateError) {
+          setError(updateError.message);
+        }
+        else {
+          setUserInfo(data);
+        }
+      }
+      setUpdating(false);
+      return;
+    };
 
   
   const windowWidth = window.innerWidth;
@@ -32,14 +88,21 @@ const FindPatternGame = () => {
 
   const correctSoundRef = useRef(correctSound);
   const wrongSoundRef = useRef(wrongSound);
-
+  useEffect(() => {
+    if (loading) {
+        loadUserStats();
+    }
+  })
   useEffect(() => {
     if (targetShapeFound) {
         let newPatterns;
 
         setMistakesCount(0);
         setWins(prev => prev + 1);
-        setTimeout(() => {
+        const nextStreak = streak + 1;
+        setStreak(nextStreak);
+        updateUserStats(nextStreak, true);
+        setTimeout(() => {  
             setVersion(prev => prev + 1);
             //Make the game harder
             if (wins > looses && difficulty > 0.7) {
@@ -68,6 +131,8 @@ const FindPatternGame = () => {
         setVersion(prev => prev + 1);
         setMistakesCount(0);
         setLooses(prev => prev + 1);
+        setStreak(0);
+        updateUserStats(0, false);
         wrongSoundRef.current.currentTime = 0;
         wrongSoundRef.current.play();
         
@@ -114,6 +179,10 @@ const FindPatternGame = () => {
         </div>
             <p className='score'>{`Won: ${wins}`}</p>
             <p className='score'>{`Lost: ${looses}`}</p>
+            <p className='score'>{`Streak: ${streak}`}</p>
+            {user && !loading ? (
+            <p className='score'>{`Top Streak: ${userInfo?.find_shape_hs}`}</p> 
+            ) : null}
         {
             // shuffle(Array.from({ length: patterns.length })).map((j, i) => (
             v_patterns.map((pat, i) => (
