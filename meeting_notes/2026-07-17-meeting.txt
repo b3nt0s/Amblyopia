@@ -1,0 +1,13 @@
+Note
+- summary of AI use required (turn in to TA)
+- if no AI was used, specify that
+
+Sprint 4 Progress
+- Added sign/in up page functionality -> database (supabase) integration
+  - TODO: add UI tracking for data
+  - FIXME: data doesn't update dynamically (check token for hook)
+    - see more: dynamic variables with hooks -> use affector
+    - implement default header
+- TODO: organize shortcut stories into Epics by sprint
+  - click on stories to assign to Epic
+  - sidebar > status > export stories as csv -> make deliverables (with model)
