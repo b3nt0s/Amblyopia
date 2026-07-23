@@ -1,0 +1,18 @@
+{
+    "games": [
+        {
+            "title": "PONG",
+            "icon": "/pong-screenshot.png", 
+            "desc": "Score as many points as you can before the opponent scores 5!",
+            "uri": "/pong",
+            "glasses_required": true
+        },
+        {
+            "title": "FIND SHAPE",
+            "icon": "/shape-screenshot.png", 
+            "desc": "Find right shape combinations",
+            "uri": "/findshape",
+            "glasses_required": true
+        }
+    ]
+}
